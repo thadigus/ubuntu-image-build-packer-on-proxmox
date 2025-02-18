@@ -1,2 +1,1 @@
-kali-packer-install-sensitive.auto.pkrvars.hcl
-
+ubuntu-packer-install-sensitive.auto.pkrvars.hcl

@@ -126,7 +126,12 @@ source "proxmox-iso" "ubuntu-tpl" {
     ssh_private_key_file = var.ssh_private_key_file 
     ssh_timeout         = "30m"
     ssh_handshake_attempts = "100"
-    boot_command        = ["c", "linux /casper/vmlinuz --- autoinstall ${local.data_source_command} ", "<enter><wait>", "initrd /casper/initrd<enter><wait>", "boot<enter>"]
+    boot_command        = [
+      "c", 
+      "linux /casper/vmlinuz autoinstall ${local.data_source_command} ---", 
+      "<enter><wait>", "initrd /casper/initrd<enter><wait>", 
+      "boot<enter>"
+      ]
     http_content        = local.data_source_content
 }
 

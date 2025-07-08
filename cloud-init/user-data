@@ -16,16 +16,13 @@ autoinstall:
   locale: 'en_US.UTF-8'
   keyboard:
     layout: 'us'
-  user-data:
-  ### Lock root user
-    disable_root: true
-  ### Timezone settings
-    timezone: 'America/Indiana/Indianapolis'
+  # ### Timezone settings
+  timezone: 'America/Indiana/Indianapolis'
   ### Create Ansible user for post provisioning processes
   identity:
     hostname: localhost
     username: ${ssh_user}
-    password: ${build_passwd}
+    password: '${build_passwd}'
   ### Apt configuration
   apt:
     geoip: true
@@ -242,7 +239,7 @@ autoinstall:
     install-server: true
     allow-pw: false
     authorized-keys:
-      - '${build_key}'
+      - ${build_key}
   ### Post install script to configure sudo access for build user. 
   late-commands:
     ### Setup Firewall
@@ -252,7 +249,6 @@ autoinstall:
     - ufw enable
     ### Setup SSH Server
     - systemctl enable ssh    
-    - sed -i -e 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/g' /target/etc/ssh/sshd_config
     ### Setup Sudoer's Config for Ansible
     - echo '${ssh_user} ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/${ssh_user}
     - curtin in-target --target=/target -- chmod 440 /etc/sudoers.d/${ssh_user}

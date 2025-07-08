@@ -86,7 +86,7 @@ source "proxmox-iso" "ubuntu-tpl" {
     node = var.proxmox_node
     boot_iso {
       type = "scsi"
-      iso_file = "local:iso/ubuntu-24.04.1-live-server-amd64.iso"
+      iso_file = "local:iso/ubuntu-live-server.iso"
       unmount = true
     }
     vm_name = "ubuntu-base-image"

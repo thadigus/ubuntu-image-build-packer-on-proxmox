@@ -4,7 +4,7 @@ This is a fully automated installation of Ubuntu Linux using Hashicorp Packer fo
 
 One of the hurdles I had to jump with this project is the fact that Ubuntu will not generally let you install your first user without a password. I have used the `build_passwd_local` variable in Packer to fulfill this requirement. My script `ubuntu-packer-build.sh` will generate a completely random password upon each build to fill in this requirement in the user-data file. This means that the first user to be installed will have a long and random password upon each build. It is intended that you will use your RSA key to access the machine once it has been provisioned via SSH. You can use the provided Ansible playbook to make any additional changes as well.
 
-Be sure that you have the latest Ubuntu ISO located at `local:iso/ubuntu-24.04.1-live-server-amd64.iso`.
+Be sure that you have the latest Ubuntu ISO located at `local:iso/ubuntu-24.04.1-live-server-amd64.iso`. Additionally, you can override the path to this ISO location in the sensitive variables file.
 
 ### Sample Cloud-Init User-Data File
 
@@ -308,7 +308,9 @@ proxmox_apikey           = "XXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXX"
 vlan_tag                 = ""
 
 // Optional Override for path to Ansible playbook (assumes you're starting at top level directory on your Git repo)
-// ansible_provisioner_playbook_path = "
+// ansible_provisioner_playbook_path = ""
+// Optional override on a different ISO location
+// ubuntu_boot_iso_path = "local:iso/ubuntu-live-server.iso"
 ```
 
 ### Script for Packer Build processes

@@ -65,6 +65,11 @@ variable "ansible_provisioner_playbook_path" {
     default = "ubuntu-packer-config.yml"
 }
 
+variable "ubuntu_boot_iso_path" {
+    type = string
+    default = "local:iso/ubuntu-live-server.iso"
+}
+
 locals {
   iso_path = "{{var.iso_path}}"
   data_source_content = {
@@ -86,7 +91,7 @@ source "proxmox-iso" "ubuntu-tpl" {
     node = var.proxmox_node
     boot_iso {
       type = "scsi"
-      iso_file = "local:iso/ubuntu-live-server.iso"
+      iso_file = var.ubuntu_boot_iso_path
       unmount = true
     }
     vm_name = "ubuntu-base-image"

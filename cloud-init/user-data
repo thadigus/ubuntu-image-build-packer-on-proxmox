@@ -5,7 +5,7 @@
 # COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 # OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-# Ubuntu Server 22.04 LTS
+# Ubuntu Server 26.04 LTS
 
 # For logging...
 output: {all: '| tee -a /var/log/cloud-init-output.log'}
@@ -18,7 +18,7 @@ autoinstall:
     layout: 'us'
   # ### Timezone settings
   timezone: 'America/Indiana/Indianapolis'
-  ### Create Ansible user for post provisioning processes
+  ### Build user for Packer, locked at the end of the build
   identity:
     hostname: localhost
     username: ${ssh_user}

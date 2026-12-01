@@ -1,0 +1,49 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard"
+  ],
+  "labels": ["dependencies"],
+  "customDatasources": {
+    "ubuntu-releases": {
+      "defaultRegistryUrlTemplate": "https://releases.ubuntu.com/",
+      "format": "html"
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track Packer and plugin versions pinned with `# renovate:` annotations in the template.",
+      "managerFilePatterns": ["/\\.pkr\\.hcl$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>github-releases) depName=(?<depName>\\S+)\\s+\\w+\\s*=\\s*\"= (?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "{{{datasource}}}",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Track the Ubuntu point release that the ISO URL is built from.",
+      "managerFilePatterns": ["/\\.pkr\\.hcl$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>custom\\.ubuntu-releases) depName=(?<depName>\\S+)\\s+\\w+\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "{{{datasource}}}",
+      "versioningTemplate": "loose",
+      "extractVersionTemplate": "^(?<version>\\d+\\.\\d+(\\.\\d+)?)/$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Stay on LTS releases, and pin the new ISO's checksum after each bump.",
+      "matchDepNames": ["ubuntu-live-server"],
+      "allowedVersions": "/^\\d[02468]\\.04(\\.\\d+)?$/",
+      "postUpgradeTasks": {
+        "commands": [".forgejo/update-iso-checksum.sh"],
+        "fileFilters": ["ubuntu-base-install.pkr.hcl"],
+        "executionMode": "update"
+      }
+    }
+  ]
+}

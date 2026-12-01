@@ -1,32 +1,23 @@
-/*
-    DESCRIPTION:
-    Build account variables used for all builds.
-    - Variables are passed to and used by guest operating system configuration files (e.g., ks.cfg, autounattend.xml).
-    - Variables are passed to and used by configuration scripts.
-*/
+// Copy in ubuntu-packer-install-sensitive.auto.pkrvars.hcl, or set as Packer environment variables.
+proxmox_url    = "https://pve.example.cloud:8006/api2/json"
+proxmox_user   = "packer@pve!build"
+proxmox_apikey = "00000000-0000-0000-0000-000000000000"
+proxmox_node   = "pve1"
 
-// Default Account Credentials
-ssh_user                 = "ACCOUNT_USER" //SSH Username for Preseed/Kickstart to configure so Ansible can get into provision afterwards
-ssh_private_key_file     = "./id_rsa"
-build_key                = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQChR8HPhiUseC8IjxfgWClIlOZjyZP4fmpKfTlV8iaaQJsXvOdHpwqApM07wwiutIMCRVb50Ct9VgssPXRa5HHUN86Ao3Jk+etru8fajyG0g4mQcwIxy77u7KMlmGt5b7xiHFArXyGztMQegyB+D2gN4Qiu3+MCP2kxwEjJXSY0TjJen5h5PgiHJ2Id//PmoFTw0OpEH5nl/RfGVt+tuLBNwNj8ddO/ak0sAIgvrtCg4COhRSn2vUAT15azGoXMreY/RNJEUjWzXsYEEOyQha9a4ji324ndRvQ2i9cHqQAa0wKvrBpNG8ZAdvifhspDG6qqiva4LaBOyhO5qBahricjQqOxO19v7ts1hxCThHm7i5JKfO9rC8vSzEgrq9B6Y2ugc3Y5Yp9PcEW1NcCojFc6UmnS/Vng3km3piCwuL7UEQgeZTvIfXvYepBEetR61ccRQOBDqiKG06SYhqRLp75JH/93Q4AEqUW8iKqXDvX9nDGEzwkuSJjTEAZOJxA3Oa8= root@archwhitebox"
+storage_pool     = "local-lvm"
+iso_storage_pool = "local"
+vlan_tag         = ""
 
-/*
-    DESCRIPTION:
-    Proxmox WebUI variables used for Linux builds. 
-    - Variables are use by the source blocks.
-*/
+// Optional overrides, shown with their defaults.
+// insecure_skip_tls_verify = true
+// vm_id                    = 998
+// vm_name                  = "ubuntu-base-image"
+// bridge                   = "vmbr0"
+// cores                    = 2
+// memory                   = 4096
+// disk_size                = "20G"
+// ssh_user                 = "packer"
 
-//Proxmox Credentials
-proxmox_host             = "10.x.x.x"
-proxmox_url              = "https://prox.turnerservices.cloud/api2/json"
-proxmox_node             = "PROXMOXNODE"
-proxmox_user             = "root@pam!APIKEY"
-proxmox_apikey           = "XXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXX"
-
-// VM Config - if required, defaults to nothing
-vlan_tag                 = ""
-
-// Optional Override for path to Ansible playbook (assumes you're starting at top level directory on your Git repo)
-// ansible_provisioner_playbook_path = ""
-// Optional override on a different ISO location
-// ubuntu_boot_iso_path = "local:iso/ubuntu-live-server.iso"
+// Optional, specify the address and port the installer can reach it on.
+// http_ip   = "192.0.2.10"
+// http_port = 8100

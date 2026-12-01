@@ -1,6 +1,6 @@
 packer {
   # renovate: datasource=github-releases depName=hashicorp/packer
-  required_version = "= 1.15.4"
+  required_version = "= 1.16.3"
   required_plugins {
     proxmox = {
       # renovate: datasource=github-releases depName=hashicorp/packer-plugin-proxmox

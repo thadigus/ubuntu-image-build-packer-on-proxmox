@@ -5,6 +5,7 @@
     ":dependencyDashboard"
   ],
   "labels": ["dependencies"],
+  "assignees": ["thadigus"],
   "customDatasources": {
     "ubuntu-releases": {
       "defaultRegistryUrlTemplate": "https://releases.ubuntu.com/",

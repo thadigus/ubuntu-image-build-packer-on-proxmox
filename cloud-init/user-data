@@ -250,6 +250,6 @@ autoinstall:
     ### Setup SSH Server
     - systemctl enable ssh    
     ### Setup Sudoer's Config for Ansible
-    - echo '${ssh_user} ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/${ssh_user}
-    - curtin in-target --target=/target -- chmod 440 /etc/sudoers.d/${ssh_user}
+    - echo '${ssh_user} ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/packer-build
+    - curtin in-target --target=/target -- chmod 440 /etc/sudoers.d/packer-build
   shutdown: reboot

@@ -113,8 +113,8 @@ locals {
   # Packer behind NAT (in a container) must hand the installer an address it can reach.
   http_ip = var.http_ip != "" ? var.http_ip : "{{ .HTTPIP }}"
   user_data = {
-    "/meta-data" = file("${path.root}/cloud-init/meta-data")
-    "/user-data" = templatefile("${path.root}/cloud-init/user-data", {
+    "/meta-data" = file("${abspath(path.root)}/cloud-init/meta-data")
+    "/user-data" = templatefile("${abspath(path.root)}/cloud-init/user-data", {
       ssh_user     = var.ssh_user
       build_key    = var.build_key
       build_passwd = var.build_passwd_local
@@ -200,7 +200,7 @@ build {
       # The installer disables cloud-init and leaves its own config behind, so clones would ignore the Proxmox drive.
       "rm -f /etc/cloud/cloud-init.disabled /etc/cloud/cloud.cfg.d/*installer*.cfg /etc/cloud/cloud.cfg.d/curtin-*.cfg",
       "cloud-init clean --logs --machine-id --configs all",
-      "rm -f /etc/sudoers.d/${var.ssh_user} /home/${var.ssh_user}/.ssh/authorized_keys",
+      "rm -f /etc/sudoers.d/packer-build ~${var.ssh_user}/.ssh/authorized_keys",
     ]
   }
 }

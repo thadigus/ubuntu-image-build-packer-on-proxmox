@@ -133,6 +133,8 @@ source "proxmox-iso" "ubuntu" {
   token                    = var.proxmox_apikey
   insecure_skip_tls_verify = var.insecure_skip_tls_verify
   node                     = var.proxmox_node
+  # Proxmox downloads the ISO in one API task, which can outlast the plugin's 1-minute default.
+  task_timeout = "30m"
 
   vm_id   = var.vm_id
   vm_name = var.vm_name

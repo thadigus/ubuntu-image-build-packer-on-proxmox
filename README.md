@@ -43,6 +43,9 @@ vlan_tag         = ""
 // disk_size                = "20G"
 // ssh_user                 = "packer"
 
+// Optional, the Proxmox resource pool to create the VM in.
+// pool = "templates"
+
 // Optional, specify the address and port the installer can reach it on.
 // http_ip   = "192.0.2.10"
 // http_port = 8100

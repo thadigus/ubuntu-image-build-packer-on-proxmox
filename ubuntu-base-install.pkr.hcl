@@ -42,6 +42,11 @@ variable "vm_name" {
   default = "ubuntu-base-image"
 }
 
+variable "pool" {
+  type    = string
+  default = ""
+}
+
 variable "bridge" {
   type    = string
   default = "vmbr0"
@@ -131,6 +136,7 @@ source "proxmox-iso" "ubuntu" {
 
   vm_id   = var.vm_id
   vm_name = var.vm_name
+  pool    = var.pool
   os      = "l26"
   bios    = "ovmf"
   machine = "q35"

@@ -89,6 +89,7 @@ autoinstall:
       - path: /boot/efi
         device: format-efi
         type: mount
+        options: umask=0077,shortname=winnt
         id: mount-efi
       ### part pv.0 --fstype="lvmpv" --ondisk=sda --size=18432
       - device: disk-sda
@@ -153,6 +154,7 @@ autoinstall:
       - path: /home
         device: format-home
         type: mount
+        options: nodev,nosuid
         id: mount-home
       ### logvol /tmp --fstype="ext4" --size=2048 --name=lvtmp --vgname=vgroot --label=TMPFS --fsoptions="nodev,noexec,nosuid"
       - name: lvtmp
@@ -169,6 +171,7 @@ autoinstall:
       - path: /tmp
         device: format-tmp
         type: mount
+        options: nodev,noexec,nosuid
         id: mount-tmp
       ### logvol /opt --fstype="ext4" --size=1024 --name=lvopt --vgname=vgroot --label=OPTFS --fsoptions="nodev"
       - name: lvopt
@@ -185,6 +188,7 @@ autoinstall:
       - path: /opt
         device: format-opt
         type: mount
+        options: nodev
         id: mount-opt
       ### logvol /var --fstype="ext4" --size=2048 --name=lvvar --vgname=vgroot --label=VARFS --fsoptions="nodev"
       - name: lvvar
@@ -201,6 +205,7 @@ autoinstall:
       - path: /var
         device: format-var
         type: mount
+        options: nodev
         id: mount-var
       ### logvol /var/log --fstype="ext4" --size=2048 --name=lvvarlog --vgname=vgroot --label=LOGFS --fsoptions="nodev,noexec,nosuid"
       - name: lvvarlog
@@ -217,22 +222,24 @@ autoinstall:
       - path: /var/log
         device: format-log
         type: mount
+        options: nodev,noexec,nosuid
         id: mount-log
       ### logvol /var/log/audit --fstype="ext4" --size=1024 --name=lvvarlogaudit --vgname=vgroot --label=AUDITFS --fsoptions="nodev,noexec,nosuid"
-      - name: lvvaraudit
+      - name: lvvarlogaudit
         volgroup: lvm_volgroup-0
         size: 1024M
         wipe: superblock
         type: lvm_partition
-        id: lvvaraudit
+        id: lvvarlogaudit
       - fstype: ext4
-        volume: lvvaraudit
+        volume: lvvarlogaudit
         type: format
         label: AUDITFS
         id: format-audit
-      - path: /var/audit
+      - path: /var/log/audit
         device: format-audit
         type: mount
+        options: nodev,noexec,nosuid
         id: mount-audit
   ### Setup SSH
   ssh:
@@ -242,13 +249,6 @@ autoinstall:
       - ${build_key}
   ### Post install script to configure sudo access for build user. 
   late-commands:
-    ### Setup Firewall
-    - ufw default deny incoming
-    - ufw default allow outgoing
-    - ufw allow ssh
-    - ufw enable
-    ### Setup SSH Server
-    - systemctl enable ssh    
     ### Setup Sudoer's Config for Ansible
     - echo '${ssh_user} ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/packer-build
     - curtin in-target --target=/target -- chmod 440 /etc/sudoers.d/packer-build

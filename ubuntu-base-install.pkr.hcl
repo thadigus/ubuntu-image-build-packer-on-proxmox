@@ -208,6 +208,7 @@ build {
       # The installer disables cloud-init and leaves its own config behind, so clones would ignore the Proxmox drive.
       "rm -f /etc/cloud/cloud-init.disabled /etc/cloud/cloud.cfg.d/*installer*.cfg /etc/cloud/cloud.cfg.d/curtin-*.cfg",
       "cloud-init clean --logs --machine-id --configs all",
+      "rm -f /var/lib/dbus/machine-id",
       "rm -f /etc/sudoers.d/packer-build ~${var.ssh_user}/.ssh/authorized_keys",
     ]
   }
